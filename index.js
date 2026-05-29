@@ -1,0 +1,150 @@
+"use strict"
+
+class Vehicle {
+  constructor() {
+  
+  }
+
+  increasingAge() {
+      
+  }
+
+  rent() {
+      
+  }
+
+  calculate() {
+      
+  }
+
+  resetReport() {
+      
+  }
+}
+
+class Customer {
+  constructor() {
+     
+  }
+}
+
+// Driver code untuk Vehicle.
+// ====================================== RELEASE 0 ======================================
+const vehicle = new Vehicle("Toyota", "Camry", 200000);
+console.log(vehicle);
+/* 
+Vehicle {
+  brand: 'Toyota',
+  model: 'Camry',
+  price: 200000,
+  age: 0,
+  customers: [],
+  totalRentDays: 0,
+  totalRentCost: 0
+}
+*/
+
+console.log(vehicle.condition); // 100 (ingat ini private property)
+console.log(vehicle.age) // 0
+
+// ====================================== RELEASE 1 ======================================
+// (uncomment the code below to test)
+// vehicle.increasingAge();
+// console.log(vehicle);
+/*
+Vehicle {
+  brand: 'Toyota',
+  model: 'Camry',
+  price: 200000,
+  age: 1,
+  customers: [],
+  totalRentDays: 0,
+  totalRentCost: 0
+}
+*/
+
+
+// ====================================== RELEASE 2 ======================================
+// (uncomment the code below to test)
+// let zainuddin = new Customer();
+// let hayati = new Customer();
+
+// console.log(zainuddin);
+/*
+Customer { review: 'good' }
+*/
+// console.log(hayati);
+/*
+Customer { review: 'bad' }
+*/
+
+// ====================================== RELEASE 3 ======================================
+// (uncomment the code below to test)
+// vehicle.rent();
+// console.log(vehicle);
+/*
+Vehicle {
+  brand: 'Toyota',
+  model: 'Camry',
+  price: 200000,
+  age: 0,
+  customers: [
+    Customer { review: 'bad' },
+    Customer { review: 'good' },
+    Customer { review: 'good' },
+    ...
+  ],
+  totalRentDays: 0,
+  totalRentCost: 0
+}
+*/
+
+/**
+ * QUESTION :
+ * What type of relationship is held by the classes Vehicle and Customer?
+ * [type your answer here]
+ */
+
+// ====================================== RELEASE 4 ======================================
+// (uncomment the code below to test)
+
+// checking before 'rent' & 'calculate' method is invoked (sebelum method rent dan calculate dipanggil)
+// console.log(vehicle.report); // total rent days: 0, total rent cost: 0, reviews: 0(0 good, 0 bad)
+// console.log(vehicle.customers); // []
+
+// The 'rent' method is called based on random results. (method rent dipanggil sesuai hasil random)
+// vehicle.rent();
+
+// 'calculate' is called to count the report
+// vehicle.calculate();
+// console.log(vehicle.report); // total rent days: 13, total rent cost: 2600000, reviews: 13(10 good, 3 bad)
+
+// console.log(vehicle.customers);
+/*
+[
+    Customer { review: 'good' },
+    Customer { review: 'good' },
+    Customer { review: 'bad' },
+    ...
+]
+*/
+
+// vehicle.resetReport(); 
+// console.log(vehicle.report); // total rent days: 0, total rent cost: 0, reviews: 0(0 good, 0 bad)
+// console.log(vehicle.customers); // []
+
+// ====================================== RELEASE 5 ======================================
+// (uncomment the code below to test) 
+
+// const vehicle = new Vehicle("Toyota", "Camry", 200000);
+
+// console.log('Vehicle rental is open! :smile:');
+// do {
+//     vehicle.increasingAge();
+//     vehicle.rent();
+//     vehicle.calculate();
+//     console.log(`[Age ${vehicle.age} Report] Condition = ${vehicle.condition}% | ${vehicle.report}`);
+//     vehicle.resetReport();
+// } while (vehicle.condition > 0);
+
+// console.log('The vehicle has met its end. :sad:');
