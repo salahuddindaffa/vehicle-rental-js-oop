@@ -59,13 +59,33 @@ class Vehicle {
   }
 
   calculate() {
-  
+    this.totalRentDays = this.customers.length
+    this.totalRentCost = this.totalRentDays * this.price
+  }
+
+  get report(){
+      let good = 0;
+      let bad = 0;
+      
+     let i =0;
+     while(i < this.customers.length){
+        if(this.customers[i].review === 'Good'){
+          Good++
+        }else{
+          Bad++
+        }
+      i++
+     }
+    
+      return `total rent days: ${this.totalRentDays}, total rent cost: ${this.totalRentCost}, reviews: ${this.customers.length}(${good} good, ${bad} bad)`;
   }
 
   
 
   resetReport() {
-      
+      this.customers = [];
+      this.totalRentDays = 0;
+      this.totalRentCost = 0;
   }
 
   
