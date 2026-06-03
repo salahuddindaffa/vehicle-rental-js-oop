@@ -45,7 +45,17 @@ class Vehicle {
 
   rent() {
     
+    if( this.condition < 0){
+      return;
+    }
+
+    const Random =  Math.floor(Math.random() * (20 - 5 + 1) + 5)
     
+    let i =0;
+    while(i < Random){
+      this.customers.push(new Customer());
+      i++
+    }
   }
 
   calculate() {
