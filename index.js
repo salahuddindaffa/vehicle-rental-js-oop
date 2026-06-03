@@ -23,7 +23,23 @@ class Vehicle {
   }
 
   increasingAge() {
-      
+      //  switch(true){
+      //   case  this.Age > 0:this.Age++
+      //   break;
+      //   case this.Age <= 0 : this.Age = 0
+      //   break;
+      //  }
+      if(this.#condition > 0){
+        this.Age++
+
+        let descreas = Math.floor(Math.random() * (30 - 1 + 1) + 1)
+        this.#condition -= descreas
+        console.log(descreas);
+        console.log(this.condition);
+      }
+      if(this.#condition <= 0 ){
+        this.Age = 0
+      }
   }
   
 
@@ -59,7 +75,7 @@ class Customer {
 // Driver code untuk Vehicle.
 // ====================================== RELEASE 0 ======================================
 const vehicle = new Vehicle("Toyota", "Camry", 200000);
-console.log(vehicle);
+// console.log(vehicle);
 /* 
 Vehicle {
   brand: 'Toyota',
@@ -77,9 +93,9 @@ Vehicle {
 
 // ====================================== RELEASE 1 ======================================
 // (uncomment the code below to test)
-// vehicle.increasingAge();
-// console.log(vehicle);
-// console.log(vehicle.rent());
+vehicle.increasingAge();
+console.log(vehicle);
+console.log(vehicle.rent());
 /*
 Vehicle {
   brand: 'Toyota',
