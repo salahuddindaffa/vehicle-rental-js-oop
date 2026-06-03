@@ -1,14 +1,38 @@
 "use strict"
+
 // import the parent class here
+const { Vehicle, Customer } = require("./vehicle");
 
 // Initialize a class Car from Vehicle here
+class Car extends Vehicle {
+
+  rent() {
+    let i = 0;
+
+    while (i < 15) {
+      this.customers.push(new CarCustomer());
+      i++;
+    }
+  }
+
+}
 
 // Initialize a class CarCustomer from Customer here
+class CarCustomer extends Customer {
+
+}
 
 // Driver code.
-let car; // create Instance from the vehicle above in a variable `Car`
-car.age = 5
+let car = new Car(
+  "Toyota",
+  "Camry",
+  300000
+); // create Instance from the vehicle above in a variable `Car`
+
+car.age = 5;
+
 console.log('Car rental is open! :smile:');
+
 do {
     car.increasingAge();
     car.rent();
