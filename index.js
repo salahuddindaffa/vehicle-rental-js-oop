@@ -2,14 +2,14 @@
 
 class Vehicle {
   #condition ;
-  constructor(Brand,Model,Price, condition = 100, Age = 0) {
+  constructor(brand,model,price, condition = 100, age = 0) {
 
-    this.Brand= Brand;
-    this.Model = Model;
-    this.Price = Price;
+    this.brand= brand;
+    this.model = model;
+    this.price = price;
 
     this.#condition = condition;
-    this.Age = Age;
+    this.age = age;
     this.customers =[];
     this.totalRentDays = 0;
     this.totalRentCost = 0;
@@ -30,15 +30,15 @@ class Vehicle {
       //   break;
       //  }
       if(this.#condition > 0){
-        this.Age++
+        this.age++
 
         let descreas = Math.floor(Math.random() * (30 - 1 + 1) + 1)
         this.#condition -= descreas
-        console.log(descreas);
-        console.log(this.condition);
+        // console.log(descreas);
+        // console.log(this.condition);
       }
       if(this.#condition <= 0 ){
-        this.Age = 0
+        this.#condition = 0
       }
   }
   
@@ -70,9 +70,9 @@ class Vehicle {
      let i =0;
      while(i < this.customers.length){
         if(this.customers[i].review === 'Good'){
-          Good++
+          good++
         }else{
-          Bad++
+          bad++
         }
       i++
      }
@@ -112,7 +112,7 @@ class Customer {
 
 // Driver code untuk Vehicle.
 // ====================================== RELEASE 0 ======================================
-const vehicle = new Vehicle("Toyota", "Camry", 200000);
+// const vehicle = new Vehicle("Toyota", "Camry", 200000);
 // console.log(vehicle);
 /* 
 Vehicle {
@@ -131,9 +131,9 @@ Vehicle {
 
 // ====================================== RELEASE 1 ======================================
 // (uncomment the code below to test)
-vehicle.increasingAge();
-console.log(vehicle);
-console.log(vehicle.rent());
+// vehicle.increasingAge();
+// console.log(vehicle);
+// console.log(vehicle.rent());
 /*
 Vehicle {
   brand: 'Toyota',
@@ -219,15 +219,15 @@ Vehicle {
 // ====================================== RELEASE 5 ======================================
 // (uncomment the code below to test) 
 
-// const vehicle = new Vehicle("Toyota", "Camry", 200000);
+const vehicle = new Vehicle("Toyota", "Camry", 200000);
 
-// console.log('Vehicle rental is open! :smile:');
-// do {
-//     vehicle.increasingAge();
-//     vehicle.rent();
-//     vehicle.calculate();
-//     console.log(`[Age ${vehicle.age} Report] Condition = ${vehicle.condition}% | ${vehicle.report}`);
-//     vehicle.resetReport();
-// } while (vehicle.condition > 0);
+console.log('Vehicle rental is open! :smile:');
+do {
+    vehicle.increasingAge();
+    vehicle.rent();
+    vehicle.calculate();
+    console.log(`[Age ${vehicle.age} Report] Condition = ${vehicle.condition}% | ${vehicle.report}`);
+    vehicle.resetReport();
+} while (vehicle.condition > 0);
 
-// console.log('The vehicle has met its end. :sad:');
+console.log('The vehicle has met its end. :sad:');
