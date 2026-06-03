@@ -64,10 +64,18 @@ class Vehicle {
 class Customer {
   constructor() {
      
-   
+   this.review = this.matRandom()
+
 
   }
-
+  matRandom(){
+    const Random =  Math.floor(Math.random() * 3 - 1 + 1)
+    if(Random === 0){
+      return  'Bad'
+    }else if( Random > 0 ){
+      return  'Good'
+    }
+  }
   
   
 }
