@@ -1,31 +1,59 @@
 "use strict"
 
 class Vehicle {
-  constructor() {
+  #condition ;
+  constructor(Brand,Model,Price, condition = 100, Age = 0) {
+
+    this.Brand= Brand;
+    this.Model = Model;
+    this.Price = Price;
+
+    this.#condition = condition;
+    this.Age = Age;
+    this.customers =[];
+    this.totalRentDays = 0;
+    this.totalRentCost = 0;
   
+  }
+  get condition (){
+    return this.#condition
+  }
+  set condition(value){
+    this.#condition = value
   }
 
   increasingAge() {
       
   }
+  
 
   rent() {
-      
+    
+    
   }
 
   calculate() {
-      
+  
   }
+
+  
 
   resetReport() {
       
   }
+
+  
 }
 
 class Customer {
   constructor() {
      
+   
+
   }
+
+  
+  
 }
 
 // Driver code untuk Vehicle.
@@ -44,13 +72,14 @@ Vehicle {
 }
 */
 
-console.log(vehicle.condition); // 100 (ingat ini private property)
-console.log(vehicle.age) // 0
+// console.log(vehicle.condition); // 100 (ingat ini private property)
+// console.log(vehicle.age) // 0
 
 // ====================================== RELEASE 1 ======================================
 // (uncomment the code below to test)
 // vehicle.increasingAge();
 // console.log(vehicle);
+// console.log(vehicle.rent());
 /*
 Vehicle {
   brand: 'Toyota',
