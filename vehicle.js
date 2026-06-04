@@ -31,20 +31,22 @@ class Vehicle {
       if(this.#condition > 0){
         this.age++
 
-        let descreas = Math.floor(Math.random() * (30 - 1 + 1) + 1)
-        this.#condition -= descreas
+        let descrease = Math.floor(Math.random() * (30 - 1 + 1) + 1)
+        this.#condition -= descrease
         // console.log(descreas);
         // console.log(this.condition);
-      }
-      if(this.#condition <= 0 ){
+
+         if(this.#condition <= 0 ){
         this.#condition = 0
       }
+      }
+     
   }
   
 
   rent() {
     
-    if( this.condition < 0){
+    if( this.condition <= 0){
       return;
     }
 
@@ -98,7 +100,7 @@ class Customer {
 
   }
   matRandom(){
-    const Random =  Math.floor(Math.random() * 3 - 1 + 1)
+    const Random =  Math.floor(Math.random() * 4)
     if(Random === 0){
       return  'Bad'
     }else if( Random > 0 ){

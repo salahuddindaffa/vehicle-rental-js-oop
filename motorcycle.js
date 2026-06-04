@@ -5,6 +5,10 @@ const { Vehicle, Customer } = require("./vehicle");
 
 // Initialize a class Motorcycle from Vehicle here
 class Motorcycle extends Vehicle {
+    constructor(brand, model, frameType = "Tubular Frame"){
+        super(brand, model, 100000);
+        this.frameType = frameType
+    }
 
   rent() {
     let random = Math.floor(Math.random() * (20 - 5 + 1) + 5);
@@ -40,7 +44,6 @@ class MotorcycleCustomer extends Customer {
 let motorcycle = new Motorcycle(
   "Honda",
   "Vario",
-  100000
 );
 
 motorcycle.condition = 95;
