@@ -5,6 +5,9 @@ const { Vehicle, Customer } = require("./vehicle");
 
 // Initialize a class Car from Vehicle here
 class Car extends Vehicle {
+  constructor(brand, model) {
+    super(brand, model, 300000);
+  }
 
   rent() {
     let i = 0;
@@ -26,7 +29,6 @@ class CarCustomer extends Customer {
 let car = new Car(
   "Toyota",
   "Camry",
-  300000
 ); // create Instance from the vehicle above in a variable `Car`
 
 car.age = 5;
