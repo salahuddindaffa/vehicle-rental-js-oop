@@ -36,10 +36,12 @@ class Vehicle {
         this.#condition -= descreas
         // console.log(descreas);
         // console.log(this.condition);
-      }
-      if(this.#condition <= 0 ){
+
+        if(this.#condition <= 0 ){
         this.#condition = 0
       }
+      }
+      
   }
   
 
@@ -99,14 +101,13 @@ class Customer {
 
   }
   matRandom(){
-    const Random =  Math.floor(Math.random() * 3 - 1 + 1)
+    const Random =  Math.floor(Math.random() * 4)
     if(Random === 0){
       return  'Bad'
     }else if( Random > 0 ){
       return  'Good'
     }
   }
-  
   
 }
 
